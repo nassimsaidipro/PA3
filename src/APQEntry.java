@@ -5,7 +5,7 @@
  * remove(e), replaceKey(e, k) and replaceValue(e, v) possible without searching
  * the whole array (O(1) to find the entry instead of O(n)).
  *
- * OWNER: Person 1
+ * Authors: Darwinsh Saint-Jean (40341644), Nassim Saidi (40345885)
  */
 public class APQEntry<K extends Comparable<K>, V> {
 

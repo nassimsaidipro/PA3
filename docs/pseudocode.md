@@ -9,11 +9,27 @@ Algorithm higherPriority(a, b):
     if mode is MIN
         return a.key < b.key
     return a.key > b.key
+
+Algorithm upHeap(i):
+    while i > 0 and higherPriority(A[i], A[floor((i - 1) / 2)])
+        p ← floor((i - 1) / 2)
+        swap A[i] and A[p], and update both entries' index
+        i ← p
+
+Algorithm downHeap(i):
+    while 2i + 1 < size
+        c ← 2i + 1
+        if c + 1 < size and higherPriority(A[c + 1], A[c])
+            c ← c + 1
+        if not higherPriority(A[c], A[i])
+            return
+        swap A[i] and A[c], and update both entries' index
+        i ← c
 ```
 
 ---
 
-## replaceKey(e, k) — OWNER: Person 1
+## replaceKey(e, k)
 
 ```
 Algorithm replaceKey(e, k):
@@ -35,27 +51,55 @@ Algorithm replaceKey(e, k):
     return oldKey
 ```
 
-## state() — OWNER: Person 1
+## state()
 
 ```
 Algorithm state():
     return the heap's current mode
 ```
 
-## peekAt(n) — OWNER: Person 2
+## peekAt(n)
 
 ```
 Algorithm peekAt(n):
-    Input: integer n, 1 <= n <= size
+    Input: integer n, 1 ≤ n ≤ size
     Output: the n-th entry in priority order (heap unchanged)
-    TODO
+    if n < 1 or n > size
+        raise IndexOutOfBoundsException
+    C ← new empty heap in the same mode, capacity n + 1
+            { each candidate is (key of A[i], position i) }
+    C.insert(A[0].key, 0)
+    loop
+        (key, i) ← C.removeTop()
+        n ← n - 1
+        if n = 0
+            return A[i]
+        for c in { 2i + 1, 2i + 2 }
+            if c < size
+                C.insert(A[c].key, c)
 ```
 
-## merge(otherAPQ) — OWNER: Person 2
+## merge(otherAPQ)
 
 ```
 Algorithm merge(otherAPQ):
     Input: another APQ
     Output: this APQ contains all entries, mode unchanged
-    TODO
+    if otherAPQ is null or otherAPQ is this APQ
+        raise IllegalArgumentException
+    B ← otherAPQ's array, m ← otherAPQ.size
+    if size + m > capacity of A
+        newCapacity ← capacity of A
+        while newCapacity < size + m
+            newCapacity ← 2 · newCapacity
+        copy A into a new array of length newCapacity
+    for j ← 0 to m - 1
+        A[size] ← B[j]
+        A[size].index ← size
+        size ← size + 1
+        B[j] ← null
+    otherAPQ.size ← 0
+    { bottom-up heapify with this APQ's mode }
+    for i ← floor(size / 2) - 1 down to 0
+        downHeap(i)
 ```

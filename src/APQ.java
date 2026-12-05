@@ -9,6 +9,7 @@
  * e != null, 0 <= e.index < size, and heap.get(e.index) == e.
  * Throw IllegalArgumentException otherwise.
  *
+ * Authors: Darwinsh Saint-Jean (40341644), Nassim Saidi (40345885)
  */
 public class APQ<K extends Comparable<K>, V> {
 
@@ -23,8 +24,6 @@ public class APQ<K extends Comparable<K>, V> {
     public APQ() {
         this(Mode.MIN);
     }
-
-    // ---------------------------------------------------------------- Person 1
 
     /** 1. Switches between MIN and MAX mode (rebuilds the heap bottom-up). */
     public void toggle() {
@@ -100,33 +99,52 @@ public class APQ<K extends Comparable<K>, V> {
         }
     }
 
-    // ---------------------------------------------------------------- Person 2
-
     /**
      * 11. Returns the n-th entry in priority order (1-based: peekAt(1) == top())
      * without removing anything. Throws IndexOutOfBoundsException if n < 1 or n > size().
      *
-     * Efficient approach (O(n log n) where n is the argument, independent of size()):
-     * keep a small helper Heap (same mode) of candidate array positions, seeded with the root.
-     * Repeat n times: pop the best candidate; push its two children. The n-th pop is the answer.
-     * The main heap is never modified.
+     * A helper heap (same mode) holds candidate array positions, seeded with the root.
+     * Each round pops the best candidate and pushes its two children; the n-th pop is the answer.
+     * The helper never holds more than n + 1 candidates, so this is O(n log n) in the argument n,
+     * independent of size(). The main heap is never modified.
      */
     public APQEntry<K, V> peekAt(int n) {
-        // TODO (P2)
-        throw new UnsupportedOperationException("TODO");
+        if (n < 1 || n > size()) {
+            throw new IndexOutOfBoundsException("peekAt(" + n + ") with size " + size());
+        }
+        Heap<K, Integer> candidates = new Heap<>(state(), n + 1);
+        candidates.insert(heap.get(0).getKey(), 0);
+        while (true) {
+            int i = candidates.removeAt(0).getValue();
+            if (--n == 0) {
+                return heap.get(i);
+            }
+            for (int child = 2 * i + 1; child <= 2 * i + 2 && child < size(); child++) {
+                candidates.insert(heap.get(child).getKey(), child);
+            }
+        }
     }
 
     /**
-     * 12. Moves all entries of other into this APQ. This APQ keeps its own mode.
-     * other is left empty. Merging an APQ with itself must be rejected (IllegalArgumentException).
+     * 12. Moves all entries of otherAPQ into this APQ. This APQ keeps its own mode and
+     * otherAPQ is left empty. Entries taken from otherAPQ stay valid handles in this APQ.
      *
-     * Efficient approach: append other's array to ours, then heapify once -> O(n + m).
-     * (Inserting one by one would be O((n + m) log(n + m)).)
+     * Appends the other array to ours, then rebuilds bottom-up once: O(n + m).
      */
     public void merge(APQ<K, V> otherAPQ) {
-        // TODO (P2): heap.appendAll(otherAPQ.heap); clear otherAPQ
-        throw new UnsupportedOperationException("TODO");
+        if (otherAPQ == null || otherAPQ == this) {
+            throw new IllegalArgumentException("Cannot merge with null or with itself");
+        }
+        heap.appendAll(otherAPQ.heap);
     }
 
-    // TODO (P2): toString() that prints the array contents, e.g. "MIN [(1,a), (3,c), (2,b)]" for the demo
+    /** Mode followed by the raw heap array, e.g. "MIN [(1, a), (3, c), (2, b)]". */
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder(state() + " [");
+        for (int i = 0; i < size(); i++) {
+            sb.append(i == 0 ? "" : ", ").append(heap.get(i));
+        }
+        return sb.append("]").toString();
+    }
 }
