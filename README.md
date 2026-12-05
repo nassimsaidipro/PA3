@@ -3,7 +3,7 @@
 A priority queue that switches between min-heap and max-heap mode, built on one parameterized heap stored in a self-resizing array.
 
 **Authors**
-- TODO: Full official name — Student ID
+- TODO: Darwinsh Saint-Jean — 40341644
 - TODO: Full official name — Student ID
 
 ## Layout
