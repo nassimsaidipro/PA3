@@ -1,0 +1,24 @@
+/**
+ * A location-aware key/value entry stored in an {@link APQ}.
+ *
+ * The entry remembers its current index in the heap array. This is what makes
+ * remove(e), replaceKey(e, k) and replaceValue(e, v) possible without searching
+ * the whole array (O(1) to find the entry instead of O(n)).
+ *
+ * OWNER: Person 1
+ */
+public class APQEntry<K extends Comparable<K>, V> {
+
+    private K key;
+    private V value;
+    private int index; // position in the heap array, kept up to date by Heap on every swap
+
+    // TODO (P1): constructor APQEntry(K key, V value, int index)
+
+    // TODO (P1): getKey(), getValue()
+
+    // TODO (P1): package-private setters used only by Heap/APQ:
+    //            setKey(K), setValue(V), getIndex(), setIndex(int)
+
+    // TODO (P1): toString() -> "(key, value)" so the demo output is readable
+}
