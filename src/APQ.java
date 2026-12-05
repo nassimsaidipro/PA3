@@ -30,7 +30,10 @@ public class APQ<K extends Comparable<K>, V> {
         heap.setMode(state() == Mode.MIN ? Mode.MAX : Mode.MIN);
     }
 
-    /** 2. Removes and returns the entry with the smallest/largest key. Returns null if empty. */
+    /**
+     * 2. Removes and returns the entry with the smallest/largest key. Returns null
+     * if empty.
+     */
     public APQEntry<K, V> removeTop() {
         return isEmpty() ? null : heap.removeAt(0);
     }
@@ -43,7 +46,10 @@ public class APQ<K extends Comparable<K>, V> {
         return heap.insert(k, v);
     }
 
-    /** 4. Returns (does not remove) the entry with the smallest/largest key. Returns null if empty. */
+    /**
+     * 4. Returns (does not remove) the entry with the smallest/largest key. Returns
+     * null if empty.
+     */
     public APQEntry<K, V> top() {
         return heap.top();
     }
@@ -101,11 +107,15 @@ public class APQ<K extends Comparable<K>, V> {
 
     /**
      * 11. Returns the n-th entry in priority order (1-based: peekAt(1) == top())
-     * without removing anything. Throws IndexOutOfBoundsException if n < 1 or n > size().
+     * without removing anything. Throws IndexOutOfBoundsException if n < 1 or n >
+     * size().
      *
-     * A helper heap (same mode) holds candidate array positions, seeded with the root.
-     * Each round pops the best candidate and pushes its two children; the n-th pop is the answer.
-     * The helper never holds more than n + 1 candidates, so this is O(n log n) in the argument n,
+     * A helper heap (same mode) holds candidate array positions, seeded with the
+     * root.
+     * Each round pops the best candidate and pushes its two children; the n-th pop
+     * is the answer.
+     * The helper never holds more than n + 1 candidates, so this is O(n log n) in
+     * the argument n,
      * independent of size(). The main heap is never modified.
      */
     public APQEntry<K, V> peekAt(int n) {
@@ -126,8 +136,10 @@ public class APQ<K extends Comparable<K>, V> {
     }
 
     /**
-     * 12. Moves all entries of otherAPQ into this APQ. This APQ keeps its own mode and
-     * otherAPQ is left empty. Entries taken from otherAPQ stay valid handles in this APQ.
+     * 12. Moves all entries of otherAPQ into this APQ. This APQ keeps its own mode
+     * and
+     * otherAPQ is left empty. Entries taken from otherAPQ stay valid handles in
+     * this APQ.
      *
      * Appends the other array to ours, then rebuilds bottom-up once: O(n + m).
      */

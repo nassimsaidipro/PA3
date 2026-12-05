@@ -1,6 +1,6 @@
 /**
  * ONE parameterized binary heap that works as a min-heap OR a max-heap,
- * depending on its {@link Mode}. Same code for both (assignment requirement).
+ * depending on its {@link Mode}. Same code for both.
  *
  * Storage: a plain Java array that we grow ourselves (extendable array).
  * NOT allowed: ArrayList, LinkedList, Vector, PriorityQueue, TreeMap, or any library heap/list/tree.
