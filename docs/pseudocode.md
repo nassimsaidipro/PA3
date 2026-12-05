@@ -6,7 +6,9 @@ Helper used everywhere:
 
 ```
 Algorithm higherPriority(a, b):
-    TODO
+    if mode is MIN
+        return a.key < b.key
+    return a.key > b.key
 ```
 
 ---
@@ -17,14 +19,27 @@ Algorithm higherPriority(a, b):
 Algorithm replaceKey(e, k):
     Input: entry e of this APQ, new key k
     Output: the old key of e
-    TODO
+    if e is null
+        raise IllegalArgumentException
+    i ← e.index
+    if i < 0 or i ≥ size
+        raise IllegalArgumentException
+    if A[i] is not the same entry as e or k is null
+        raise IllegalArgumentException
+    oldKey ← e.key
+    e.key ← k
+    if i > 0 and higherPriority(A[i], A[floor((i - 1) / 2)])
+        upHeap(i)
+    else
+        downHeap(i)
+    return oldKey
 ```
 
 ## state() — OWNER: Person 1
 
 ```
 Algorithm state():
-    TODO
+    return the heap's current mode
 ```
 
 ## peekAt(n) — OWNER: Person 2

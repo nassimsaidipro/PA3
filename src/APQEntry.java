@@ -13,12 +13,38 @@ public class APQEntry<K extends Comparable<K>, V> {
     private V value;
     private int index; // position in the heap array, kept up to date by Heap on every swap
 
-    // TODO (P1): constructor APQEntry(K key, V value, int index)
+    public APQEntry(K key, V value, int index) {
+        this.key = key;
+        this.value = value;
+        this.index = index;
+    }
 
-    // TODO (P1): getKey(), getValue()
+    public K getKey() {
+        return key;
+    }
 
-    // TODO (P1): package-private setters used only by Heap/APQ:
-    //            setKey(K), setValue(V), getIndex(), setIndex(int)
+    public V getValue() {
+        return value;
+    }
 
-    // TODO (P1): toString() -> "(key, value)" so the demo output is readable
+    void setKey(K key) {
+        this.key = key;
+    }
+
+    void setValue(V value) {
+        this.value = value;
+    }
+
+    int getIndex() {
+        return index;
+    }
+
+    void setIndex(int index) {
+        this.index = index;
+    }
+
+    @Override
+    public String toString() {
+        return "(" + key + ", " + value + ")";
+    }
 }

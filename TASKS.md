@@ -16,21 +16,21 @@ java -cp out APQDemo
 ## Person 1 — Heap + core APQ (do first)
 
 ### Code
-- [ ] `APQEntry.java` — constructor, getters, package-private setters (key, value, index), `toString()`
-- [ ] `Heap.java`
-  - [ ] constructor (`DEFAULT_CAPACITY = 4`)
-  - [ ] `higherPriority(a, b)` — the only place MIN vs MAX differs
-  - [ ] `resize(newCapacity)` — doubles the array, prints `[resize] old -> new`
-  - [ ] `swap(i, j)` — must also update both entries' `index`
-  - [ ] `upHeap(i)`, `downHeap(i)`
-  - [ ] `heapify()` — bottom-up, O(n)
-  - [ ] `insert`, `top`, `removeAt(i)`, `keyChanged(i)`, `setMode`, `getMode`, `size`, `isEmpty`, `get(i)`
-- [ ] `APQ.java` — methods 1–10:
+- [x] `APQEntry.java` — constructor, getters, package-private setters (key, value, index), `toString()`
+- [x] `Heap.java`
+  - [x] constructor (`DEFAULT_CAPACITY = 4`)
+  - [x] `higherPriority(a, b)` — the only place MIN vs MAX differs
+  - [x] `resize(newCapacity)` — doubles the array, prints `[resize] old -> new`
+  - [x] `swap(i, j)` — must also update both entries' `index`
+  - [x] `upHeap(i)`, `downHeap(i)`
+  - [x] `heapify()` — bottom-up, O(n)
+  - [x] `insert`, `top`, `removeAt(i)`, `keyChanged(i)`, `setMode`, `getMode`, `size`, `isEmpty`, `get(i)`
+- [x] `APQ.java` — methods 1–10:
   `toggle`, `removeTop`, `insert`, `top`, `remove(e)`, `replaceKey`, `replaceValue`, `state`, `isEmpty`, `size`, and `validate(e)`
-- [ ] Quick sanity check in a scratch `main` (insert, removeTop until empty → keys come out sorted, in both modes)
+- [x] Quick sanity check in a scratch `main` (insert, removeTop until empty → keys come out sorted, in both modes)
 
 ### Written
-- [ ] `docs/pseudocode.md` — `higherPriority`, `replaceKey(e, k)`, `state()`
+- [x] `docs/pseudocode.md` — `higherPriority`, `replaceKey(e, k)`, `state()`
 
 ### Handoff
 - [ ] Push, then tell Person 2 the core is done and anything tricky (e.g. how `removeAt` decides up vs down)

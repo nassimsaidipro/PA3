@@ -20,55 +20,141 @@ public class Heap<K extends Comparable<K>, V> {
     private int size;
     private Mode mode;
 
-    // TODO (P1): constructor Heap(Mode mode) -> allocate DEFAULT_CAPACITY array, size = 0
-    //            (generic array: (APQEntry<K, V>[]) new APQEntry[DEFAULT_CAPACITY] with @SuppressWarnings("unchecked"))
+    @SuppressWarnings("unchecked")
+    public Heap(Mode mode) {
+        data = (APQEntry<K, V>[]) new APQEntry<?, ?>[DEFAULT_CAPACITY];
+        this.mode = mode;
+    }
 
     // ---------------------------------------------------------------------
     // The ONLY place min vs max differs
     // ---------------------------------------------------------------------
 
-    // TODO (P1): boolean higherPriority(APQEntry a, APQEntry b)
-    //            MIN mode: a.key < b.key   |   MAX mode: a.key > b.key
-    //            Every comparison in this class must go through this method.
+    private boolean higherPriority(APQEntry<K, V> a, APQEntry<K, V> b) {
+        int comparison = a.getKey().compareTo(b.getKey());
+        return mode == Mode.MIN ? comparison < 0 : comparison > 0;
+    }
 
     // ---------------------------------------------------------------------
     // Dynamic array
     // ---------------------------------------------------------------------
 
-    // TODO (P1): void resize(int newCapacity) -> copy into a new array (manual loop or System.arraycopy)
-    //            Call with data.length * 2 when the array is full on insert.
-    //            Print a line like "[resize] 4 -> 8" so the demo shows array extension.
+    @SuppressWarnings("unchecked")
+    private void resize(int newCapacity) {
+        int oldCapacity = data.length;
+        APQEntry<K, V>[] expanded = (APQEntry<K, V>[]) new APQEntry<?, ?>[newCapacity];
+        System.arraycopy(data, 0, expanded, 0, size);
+        data = expanded;
+        System.out.println("[resize] " + oldCapacity + " -> " + newCapacity);
+    }
 
     // ---------------------------------------------------------------------
     // Core heap helpers
     // ---------------------------------------------------------------------
 
-    // TODO (P1): void swap(int i, int j)  -> swap entries AND update both entries' index fields
+    private void swap(int i, int j) {
+        APQEntry<K, V> entry = data[i];
+        data[i] = data[j];
+        data[j] = entry;
+        data[i].setIndex(i);
+        data[j].setIndex(j);
+    }
 
-    // TODO (P1): void upHeap(int i)       -> bubble up while higherPriority(data[i], data[parent(i)])
+    private void upHeap(int i) {
+        while (i > 0) {
+            int parent = (i - 1) / 2;
+            if (!higherPriority(data[i], data[parent])) {
+                return;
+            }
+            swap(i, parent);
+            i = parent;
+        }
+    }
 
-    // TODO (P1): void downHeap(int i)     -> sink down, swapping with the higher-priority child
+    private void downHeap(int i) {
+        while (i < size / 2) {
+            int child = 2 * i + 1;
+            int right = child + 1;
+            if (right < size && higherPriority(data[right], data[child])) {
+                child = right;
+            }
+            if (!higherPriority(data[child], data[i])) {
+                return;
+            }
+            swap(i, child);
+            i = child;
+        }
+    }
 
-    // TODO (P1): void heapify()           -> bottom-up build: for i = size/2 - 1 down to 0: downHeap(i). O(n)
+    private void heapify() {
+        for (int i = size / 2 - 1; i >= 0; i--) {
+            downHeap(i);
+        }
+    }
 
     // ---------------------------------------------------------------------
     // Operations used by APQ
     // ---------------------------------------------------------------------
 
-    // TODO (P1): APQEntry<K,V> insert(K key, V value)  -> resize if full, place at data[size], upHeap. O(log n)
+    public APQEntry<K, V> insert(K key, V value) {
+        if (size == data.length) {
+            resize(data.length * 2);
+        }
+        int index = size++;
+        APQEntry<K, V> entry = new APQEntry<>(key, value, index);
+        data[index] = entry;
+        upHeap(index);
+        return entry;
+    }
 
-    // TODO (P1): APQEntry<K,V> top()                   -> data[0] or null if empty. O(1)
+    public APQEntry<K, V> top() {
+        return isEmpty() ? null : data[0];
+    }
 
-    // TODO (P1): APQEntry<K,V> removeAt(int i)         -> swap i with last, shrink size, then
-    //                                                      upHeap(i) OR downHeap(i) (only one will move it). O(log n)
+    public APQEntry<K, V> removeAt(int i) {
+        if (i < 0 || i >= size) {
+            throw new IndexOutOfBoundsException(i);
+        }
+        int last = size - 1;
+        APQEntry<K, V> removed = data[i];
+        swap(i, last);
+        data[last] = null;
+        size--;
+        removed.setIndex(-1);
+        if (i < size) {
+            keyChanged(i);
+        }
+        return removed;
+    }
 
-    // TODO (P1): void keyChanged(int i)                -> called after a key update: upHeap or downHeap. O(log n)
+    public void keyChanged(int i) {
+        if (i > 0 && higherPriority(data[i], data[(i - 1) / 2])) {
+            upHeap(i);
+        } else {
+            downHeap(i);
+        }
+    }
 
-    // TODO (P1): void setMode(Mode m)                  -> change mode then heapify(). O(n)
+    public void setMode(Mode mode) {
+        this.mode = mode;
+        heapify();
+    }
 
-    // TODO (P1): Mode getMode(), int size(), boolean isEmpty()
+    public Mode getMode() {
+        return mode;
+    }
 
-    // TODO (P1): APQEntry<K,V> get(int i)              -> raw access for APQ (validation, peekAt, merge)
+    public int size() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    public APQEntry<K, V> get(int i) {
+        return data[i];
+    }
 
     // TODO (P2): void appendAll(Heap<K,V> other)       -> used by merge: copy other's entries to the end
     //                                                      (resize once if needed, fix their index fields),

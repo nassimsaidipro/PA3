@@ -9,7 +9,6 @@
  * e != null, 0 <= e.index < size, and heap.get(e.index) == e.
  * Throw IllegalArgumentException otherwise.
  *
- * Methods throw UnsupportedOperationException until implemented.
  */
 public class APQ<K extends Comparable<K>, V> {
 
@@ -17,8 +16,7 @@ public class APQ<K extends Comparable<K>, V> {
 
     /** Creates an empty APQ in the given mode. */
     public APQ(Mode mode) {
-        // TODO (P1)
-        throw new UnsupportedOperationException("TODO");
+        heap = new Heap<>(mode);
     }
 
     /** Creates an empty APQ in MIN mode. */
@@ -30,65 +28,77 @@ public class APQ<K extends Comparable<K>, V> {
 
     /** 1. Switches between MIN and MAX mode (rebuilds the heap bottom-up). */
     public void toggle() {
-        // TODO (P1): heap.setMode(opposite mode)  -> O(n)
-        throw new UnsupportedOperationException("TODO");
+        heap.setMode(state() == Mode.MIN ? Mode.MAX : Mode.MIN);
     }
 
     /** 2. Removes and returns the entry with the smallest/largest key. Returns null if empty. */
     public APQEntry<K, V> removeTop() {
-        // TODO (P1): heap.removeAt(0)  -> O(log n)
-        throw new UnsupportedOperationException("TODO");
+        return isEmpty() ? null : heap.removeAt(0);
     }
 
     /** 3. Inserts (k, v) and returns the new entry. */
     public APQEntry<K, V> insert(K k, V v) {
-        // TODO (P1): reject null key; heap.insert  -> O(log n) amortized
-        throw new UnsupportedOperationException("TODO");
+        if (k == null) {
+            throw new IllegalArgumentException("Key must not be null");
+        }
+        return heap.insert(k, v);
     }
 
     /** 4. Returns (does not remove) the entry with the smallest/largest key. Returns null if empty. */
     public APQEntry<K, V> top() {
-        // TODO (P1)  -> O(1)
-        throw new UnsupportedOperationException("TODO");
+        return heap.top();
     }
 
     /** 5. Removes entry e from anywhere in the queue and returns it. */
     public APQEntry<K, V> remove(APQEntry<K, V> e) {
-        // TODO (P1): validate(e); heap.removeAt(e.getIndex())  -> O(log n)
-        throw new UnsupportedOperationException("TODO");
+        validate(e);
+        return heap.removeAt(e.getIndex());
     }
 
     /** 6. Sets e's key to k and returns the old key. */
     public K replaceKey(APQEntry<K, V> e, K k) {
-        // TODO (P1): validate(e); save old; set key; heap.keyChanged(index)  -> O(log n)
-        throw new UnsupportedOperationException("TODO");
+        validate(e);
+        if (k == null) {
+            throw new IllegalArgumentException("Key must not be null");
+        }
+        K oldKey = e.getKey();
+        e.setKey(k);
+        heap.keyChanged(e.getIndex());
+        return oldKey;
     }
 
     /** 7. Sets e's value to v and returns the old value. */
     public V replaceValue(APQEntry<K, V> e, V v) {
-        // TODO (P1): validate(e); swap value. No heap fix needed (value does not affect order)  -> O(1)
-        throw new UnsupportedOperationException("TODO");
+        validate(e);
+        V oldValue = e.getValue();
+        e.setValue(v);
+        return oldValue;
     }
 
     /** 8. Returns the current mode (MIN or MAX). */
     public Mode state() {
-        // TODO (P1)  -> O(1)
-        throw new UnsupportedOperationException("TODO");
+        return heap.getMode();
     }
 
     /** 9. True if the queue has no entries. */
     public boolean isEmpty() {
-        // TODO (P1)  -> O(1)
-        throw new UnsupportedOperationException("TODO");
+        return heap.isEmpty();
     }
 
     /** 10. Number of entries in the queue. */
     public int size() {
-        // TODO (P1)  -> O(1)
-        throw new UnsupportedOperationException("TODO");
+        return heap.size();
     }
 
-    // TODO (P1): private void validate(APQEntry<K,V> e)  (see class comment)
+    private void validate(APQEntry<K, V> e) {
+        if (e == null) {
+            throw new IllegalArgumentException("Entry must not be null");
+        }
+        int index = e.getIndex();
+        if (index < 0 || index >= size() || heap.get(index) != e) {
+            throw new IllegalArgumentException("Entry does not belong to this queue");
+        }
+    }
 
     // ---------------------------------------------------------------- Person 2
 
